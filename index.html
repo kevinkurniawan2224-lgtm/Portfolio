@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Kevin Kurniawan — a portfolio of product design, spatial design, materials and craftsmanship.">
+  <title>Kevin Kurniawan — Design Portfolio</title>
+
+  <style>
+    /* =========================================
+       Variables & Base Reset
+       ========================================= */
+    :root {
+      --paper: #f7f7f5;
+      --ink: #191a19;
+      --muted: #65665f;
+      --line: #b7b8b2;
+      --accent: #485647;
+      --gutter: clamp(16px, 2.4vw, 40px);
+      --gap: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 14px/1.45 Arial, Helvetica, sans-serif;
+    }
+
+    button,
+    input {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      background: none;
+      border: 0;
+      padding: 0;
+      text-align: left;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    button:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .wrap {
+      max-width: 1800px;
+      margin: auto;
+      padding: 0 var(--gutter);
+    }
+
+    /* =========================================
+       Header & Navigation
+       ========================================= */
+    .masthead {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      gap: 24px;
+      padding-top: 22px;
+      padding-bottom: 19px;
+      border-bottom: 1px solid var(--ink);
+    }
+
+    .brand {
+      font-size: clamp(26px, 3.8vw, 60px);
+      font-weight: 500;
+      line-height: 0.95;
+      letter-spacing: -0.065em;
+    }
+
+    .brand span {
+      display: block;
+      font-size: 12px;
+      line-height: 1.35;
+      letter-spacing: 0.015em;
+      margin-top: 12px;
+      color: var(--muted);
+    }
+
+    .nav {
+      display: flex;
+      gap: clamp(20px, 4vw, 64px);
+      align-items: end;
+    }
+
+    .nav button {
+      font-size: 14px;
+      border-bottom: 1px solid transparent;
+      padding: 8px 0 3px;
+    }
+
+    .nav button[aria-current="page"] {
+      border-bottom-color: currentColor;
+    }
+
+    /* =========================================
+       Archive Header, Filters & Controls
+       ========================================= */
+    .archive {
+      padding-top: 32px;
+    }
+
+    .archive-head {
+      display: grid;
+      grid-template-columns: minmax(160px, 0.7fr) minmax(0, 2.3fr) minmax(160px, 1fr);
+      gap: clamp(22px, 3vw, 54px);
+      align-items: start;
+      padding-bottom: 25px;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 7px;
+    }
+
+    h1 {
+      font-size: 34px;
+      font-weight: 400;
+      line-height: 1.05;
+      letter-spacing: -0.045em;
+      margin: 0 0 11px;
+    }
+
+    .description {
+      font-size: 13px;
+      color: var(--muted);
+      max-width: 220px;
+      margin: 0;
+    }
+
+    .filter-label {
+      font-size: 12px;
+      font-weight: 400;
+      border-bottom: 1px solid var(--line);
+      margin: 0 0 10px;
+      padding-bottom: 7px;
+    }
+
+    .filters {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 5px 16px;
+    }
+
+    .filter {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      line-height: 1.4;
+      padding: 2px 0;
+      color: var(--muted);
+    }
+
+    .filter::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      flex: none;
+      border: 1px solid transparent;
+      border-radius: 50%;
+      align-self: center;
+    }
+
+    .filter:hover {
+      color: var(--ink);
+    }
+
+    .filter[aria-pressed="true"] {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .filter[aria-pressed="true"]::before {
+      background: var(--ink);
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .search-box input {
+      width: 100%;
+      border: 0;
+      background: none;
+      padding: 6px 24px 8px 0;
+      outline-offset: 0;
+    }
+
+    .search-box input::placeholder {
+      color: var(--muted);
+    }
+
+    .search-box button {
+      position: absolute;
+      right: 4px;
+      font-size: 17px;
+    }
+
+    .display-options {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .display-options button {
+      color: var(--muted);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .display-options button[aria-pressed="true"] {
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .view-pair {
+      display: flex;
+      gap: 12px;
+    }
+
+    .results-line {
+      border-top: 1px solid var(--line);
+      padding: 10px 0 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* =========================================
+       Project Grid & List View
+       ========================================= */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 26px var(--gap);
+    }
+
+    .project {
+      display: block;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .frame {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 1.69;
+      background: #dededb;
+      display: block;
+    }
+
+    .frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: filter 0.35s ease, transform 0.5s ease;
+    }
+
+    .frame.contain img {
+      object-fit: contain;
+    }
+
+    .frame.dark {
+      background: #242424;
+    }
+
+    .frame.gray {
+      background: #aaa;
+    }
+
+    .frame.warm {
+      background: #b4ada4;
+    }
+
+    body.mono .frame img {
+      filter: grayscale(1);
+    }
+
+    body.mono .project:hover img,
+    body.mono .project:focus-visible img {
+      filter: grayscale(0);
+    }
+
+    .project:hover .frame img {
+      transform: scale(1.018);
+    }
+
+    .project-caption {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 0 0;
+      border-bottom: 1px solid transparent;
+    }
+
+    .project:hover .project-caption {
+      border-bottom-color: var(--ink);
+    }
+
+    .project-name {
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+    }
+
+    .project-type {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .arrow {
+      font-size: 17px;
+      line-height: 1;
+      margin-left: 8px;
+    }
+
+    .grid.list {
+      display: block;
+    }
+
+    .grid.list .project {
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      align-items: center;
+      gap: 18px;
+      border-top: 1px solid var(--line);
+      padding: 8px 0;
+    }
+
+    .grid.list .project-caption {
+      padding: 0;
+      border-bottom: 0;
+    }
+
+    .grid.list .frame {
+      aspect-ratio: 1.6;
+    }
+
+    .empty {
+      padding: 80px 0;
+      border-bottom: 1px solid var(--line);
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .empty button {
+      display: inline-block;
+      text-decoration: underline;
+      margin-top: 16px;
+    }
+
+    /* =========================================
+       About Page
+       ========================================= */
+    .about {
+      padding: 55px 0 25px;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: clamp(28px, 6vw, 110px);
+    }
+
+    .about h1 {
+      font-size: clamp(44px, 6vw, 96px);
+      max-width: 700px;
+    }
+
+    .about-intro {
+      font-size: clamp(18px, 2vw, 30px);
+      letter-spacing: -0.035em;
+      line-height: 1.3;
+      margin: 20px 0 30px;
+      max-width: 570px;
+    }
+
+    .about p {
+      max-width: 570px;
+    }
+
+    .profile-list {
+      margin-top: 40px;
+    }
+
+    .profile-list h2 {
+      font-size: 13px;
+      margin: 0;
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: 10px;
+      font-weight: 500;
+    }
+
+    .profile-list div {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 14px;
+      border-bottom: 1px solid var(--line);
+      padding: 12px 0;
+    }
+
+    .profile-list div span:last-child {
+      color: var(--muted);
+    }
+
+    .about img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1.04;
+      object-fit: cover;
+      object-position: center 65%;
+    }
+
+    .about figure {
+      margin: 0;
+    }
+
+    .about figcaption {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    /* =========================================
+       Footer
+       ========================================= */
+    .footer {
+      margin-top: 76px;
+      border-top: 1px solid var(--ink);
+      padding: 17px 0 30px;
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 12px;
+      gap: 16px;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* =========================================
+       Project Detail Modal
+       ========================================= */
+    dialog {
+      background: var(--paper);
+      color: var(--ink);
+      border: 0;
+      width: min(1140px, calc(100% - 32px));
+      max-height: calc(100dvh - 32px);
+      padding: 0;
+      overscroll-behavior: contain;
+    }
+
+    dialog::backdrop {
+      background: rgba(18, 18, 18, 0.76);
+    }
+
+    .detail-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--line);
+      gap: 16px;
+    }
+
+    .detail-top button {
+      font-size: 13px;
+    }
+
+    .detail-top button:hover {
+      text-decoration: underline;
+    }
+
+    .detail-media {
+      background: #202020;
+      height: min(60vh, 650px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .detail-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .detail-bottom {
+      padding: 22px;
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 30px;
+    }
+
+    .detail-bottom h2 {
+      font-weight: 400;
+      font-size: clamp(26px, 4vw, 45px);
+      line-height: 1.05;
+      letter-spacing: -0.045em;
+      margin: 0;
+    }
+
+    .detail-bottom p {
+      max-width: 530px;
+      margin: 0;
+    }
+
+    .detail-category {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 8px !important;
+    }
+
+    .modal-nav {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .modal-nav button {
+      font-size: 20px;
+    }
+
+    /* =========================================
+       Responsive Breakpoints
+       ========================================= */
+    @media (min-width: 1200px) {
+      .archive-head {
+        padding-bottom: 33px;
+      }
+
+      .archive {
+        padding-top: 37px;
+      }
+
+      .frame {
+        aspect-ratio: 1.75;
+      }
+    }
+
+    @media (max-width: 850px) {
+      .archive-head {
+        grid-template-columns: 1fr 2fr;
+        gap: 20px;
+      }
+
+      .tools {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 18px;
+        align-items: end;
+      }
+
+      .tools .filter-label {
+        grid-column: 1 / -1;
+        margin-bottom: -10px;
+      }
+
+      .display-options {
+        margin: 0 0 5px;
+      }
+
+      .frame {
+        aspect-ratio: 1.35;
+      }
+
+      .project-type {
+        white-space: normal;
+        text-align: right;
+      }
+
+      .about {
+        grid-template-columns: 1fr;
+      }
+
+      .about img {
+        aspect-ratio: 1.5;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .masthead {
+        padding-top: 18px;
+        gap: 12px;
+        align-items: start;
+      }
+
+      .brand {
+        font-size: 28px;
+        max-width: 250px;
+        line-height: 1.02;
+      }
+
+      .brand span {
+        font-size: 11px;
+        margin-top: 8px;
+      }
+
+      .nav {
+        gap: 16px;
+        padding-top: 2px;
+        flex-direction: column;
+        align-items: flex-end;
+      }
+
+      .nav button {
+        padding: 0;
+        font-size: 13px;
+      }
+
+      .archive {
+        padding-top: 23px;
+      }
+
+      .archive-head {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding-bottom: 18px;
+      }
+
+      .description {
+        max-width: none;
+      }
+
+      .filters {
+        gap: 8px 12px;
+      }
+
+      .tools {
+        grid-column: auto;
+      }
+
+      .display-options {
+        gap: 10px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .frame {
+        aspect-ratio: 1.5;
+      }
+
+      .footer {
+        margin-top: 45px;
+      }
+
+      .detail-bottom {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        padding: 16px;
+      }
+
+      .detail-media {
+        height: min(45vh, 500px);
+      }
+
+      .detail-top {
+        padding: 12px;
+      }
+
+      .about {
+        padding-top: 30px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body id="top">
+  <div class="wrap">
+    <!-- Header -->
+    <header class="masthead">
+      <a class="brand" href="#projects" id="brand">
+        Kevin Kurniawan
+        <span>Product design · Spatial design · Craftsmanship</span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <button id="navProjects" aria-current="page">Projects</button>
+        <button id="navAbout">About</button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Projects Section -->
+      <section id="projects" class="archive" aria-labelledby="archiveTitle">
+        <div class="archive-head">
+          <div>
+            <h1 id="archiveTitle">Projects</h1>
+            <p class="description">From objects to environments. Selected design studies and making processes.</p>
+          </div>
+
+          <div>
+            <h2 class="filter-label">Category</h2>
+            <div class="filters" id="filters" aria-label="Filter projects"></div>
+          </div>
+
+          <div class="tools">
+            <h2 class="filter-label">Find a project</h2>
+            <div class="search-box">
+              <input type="search" id="search" placeholder="Search projects" aria-label="Search projects">
+            </div>
+            <div class="display-options">
+              <div class="view-pair" aria-label="Layout">
+                <button id="gridView" aria-pressed="true">Grid</button>
+                <button id="listView" aria-pressed="false">List</button>
+              </div>
+              <button id="colorMode" aria-pressed="false" title="Toggle monochrome photographs">B&amp;W</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="results-line">
+          <span id="results" role="status" aria-live="polite"></span>
+          <span id="activeCategory">All projects</span>
+        </div>
+
+        <div id="projectGrid" class="grid"></div>
+
+        <div class="empty" id="empty" hidden>
+          No projects match your search.<br>
+          <button id="reset">Show all projects</button>
+        </div>
+      </section>
+
+      <!-- About Section -->
+      <section class="about" id="about" hidden aria-labelledby="aboutTitle">
+        <div>
+          <p class="eyebrow">About</p>
+          <h1 id="aboutTitle">From object<br>to space.</h1>
+          <p class="about-intro">
+            I am Kevin Kurniawan, an Indonesian product design student in France, developing my practice towards interior and spatial design.
+          </p>
+          <p>
+            My work explores the relationship between form, material, craftsmanship and the ways people inhabit their surroundings. I approach design through drawing, prototyping, 3D modelling and rendering, moving between the scale of a crafted object and that of an environment.
+          </p>
+
+          <div class="profile-list">
+            <h2>Background</h2>
+            <div><span>Education</span><span>DN MADE Objet</span></div>
+            <div><span>Maison Tisserant</span><span>Lighting design apprenticeship</span></div>
+            <div><span>Octavio Amado</span><span>Lighting design internship</span></div>
+            <div><span>Atelier d’Offard</span><span>Craftsmanship internship</span></div>
+            <div><span>Direction</span><span>Interior architecture &amp; spatial design</span></div>
+          </div>
+
+          <!-- Add your real email and social links here when you are ready to publish. -->
+        </div>
+
+        <figure>
+          <img id="aboutImage" alt="Traditional craft workshop">
+          <figcaption>Workshop experience · Material and making</figcaption>
+        </figure>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <span>© Kevin Kurniawan · Portfolio</span>
+      <a href="#top">Back to top ↑</a>
+    </footer>
+  </div>
+
+  <!-- Project Detail Modal -->
+  <dialog id="detail" aria-labelledby="detailTitle">
+    <div class="detail-top">
+      <button id="closeDetail" autofocus>← Back to projects</button>
+      <div class="modal-nav">
+        <button id="previous" aria-label="Previous project">←</button>
+        <span id="counter"></span>
+        <button id="next" aria-label="Next project">→</button>
+      </div>
+    </div>
+
+    <div class="detail-media">
+      <img id="detailImage" alt="">
+    </div>
+
+    <div class="detail-bottom">
+      <div>
+        <p id="detailCategory" class="detail-category"></p>
+        <h2 id="detailTitle"></h2>
+      </div>
+      <p id="detailDescription"></p>
+    </div>
+  </dialog>
+
+  <script>
+    /* =========================================
+       Project Data
+       Update titles, categories, and descriptions here.
+       Images are stored in images/ next to this HTML file.
+       ========================================= */
+    const projects = [
+      {
+        id: 'rainhouseinterior',
+        name: 'Rain House — Interior',
+        category: 'Interior design',
+        description: 'An interior study for Rain House, a climate-responsive housing proposal in Muara Angke, Jakarta. The living space surrounds a central rainwater collection funnel, bringing light, material and climate into the spatial experience.',
+        alt: 'Circular interior with a woven central funnel and skylight',
+        fit: 'cover'
+      },
+      {
+        id: 'rainhouse',
+        name: 'Rain House — Urban proposal',
+        category: 'Architecture & urban design',
+        description: 'A housing proposal exploring adaptation to flooding and rainfall in North Jakarta. An aerial visualization studies the arrangement of residential units and communal water infrastructure within the existing urban fabric.',
+        alt: 'Aerial architectural model of circular homes in Jakarta',
+        fit: 'cover'
+      },
+      {
+        id: 'funnel',
+        name: 'Rain House — Climate system',
+        category: 'Interior design',
+        description: 'A close-up study of the central funnel and its woven structure. The proposal investigates how water collection and evaporative cooling might be integrated into an interior architectural element.',
+        alt: 'Woven funnel with terracotta elements inside a circular interior',
+        fit: 'cover'
+      },
+      {
+        id: 'pjc',
+        name: 'Sculptural luminaire',
+        category: 'Product & lighting',
+        description: 'A physical lighting prototype combining a sculptural silhouette, decorative elements and artificial light. An exploration of the atmosphere an object can create within an interior.',
+        alt: 'Sculptural double-arm table lamp with a blue-green base',
+        fit: 'contain',
+        bg: 'warm'
+      },
+      {
+        id: 'bee',
+        name: 'Bee & honeycomb',
+        category: 'Jewellery',
+        description: 'A digital ornament study inspired by bees and hexagonal structures, exploring repetition, metallic surfaces and natural geometry.',
+        alt: 'Copper-colored bees and hexagonal ornament on a dark background',
+        fit: 'contain',
+        bg: 'dark'
+      },
+      {
+        id: 'bijou',
+        name: 'Gemstone composition',
+        category: 'Jewellery',
+        description: 'A jewellery concept exploring symmetrical gemstone composition, color contrast and the relationship between metal settings and faceted surfaces.',
+        alt: 'Flower-shaped jewelry concept with red and green stones',
+        fit: 'contain',
+        bg: 'gray'
+      },
+      {
+        id: 'croquis',
+        name: 'Ornamental drawing',
+        category: 'Drawing & sketches',
+        description: 'A hand-drawn jewellery study investigating wing-like forms, metal outlines and colored decorative inserts. Drawing is used to develop proportions and construction ideas.',
+        alt: 'Hand-painted sketch of a gold and green wing-shaped pendant',
+        fit: 'contain',
+        bg: 'gray'
+      },
+      {
+        id: 'texturing',
+        name: 'Ornamental surface',
+        category: '3D & material studies',
+        description: 'A digital material study testing the contrast between an engraved metallic surface and a dark sculptural form.',
+        alt: 'Rendered sculptural object featuring an engraved metallic handle',
+        fit: 'contain',
+        bg: 'gray'
+      },
+      {
+        id: 'substancepainter',
+        name: 'Substance Painter — Process',
+        category: '3D & material studies',
+        description: 'A view of the digital texturing workflow in Adobe Substance 3D Painter, exploring surface relief, ornament and metallic material appearance.',
+        alt: 'Substance Painter interface showing an engraved metallic object',
+        fit: 'contain',
+        bg: 'dark'
+      },
+      {
+        id: 'stage',
+        name: 'Atelier experience',
+        category: 'Professional experience',
+        description: 'Workshop experience and observation of traditional craft techniques, materials and fabrication processes. A practical background that informs my approach to designing objects and spaces.',
+        alt: 'Traditional workshop with worktables, materials and suspended wallpaper',
+        fit: 'cover',
+        position: 'center 62%'
+      }
+    ];
+
+    const imagePaths = {
+        rainhouseinterior: 'images/rainhouseinterior.png',
+        rainhouse: 'images/rainhouse.png',
+        funnel: 'images/funnel.png',
+        pjc: 'images/pjc.jpg',
+        bee: 'images/bee.jpg',
+        bijou: 'images/bijou.jpg',
+        croquis: 'images/croquis.jpg',
+        texturing: 'images/texturing.jpg',
+        substancepainter: 'images/substancepainter.png',
+        stage: 'images/stage.jpg'
+        };
+
+
+    const categories = [
+      'All projects',
+      'Architecture & urban design',
+      'Interior design',
+      'Product & lighting',
+      'Jewellery',
+      'Drawing & sketches',
+      '3D & material studies',
+      'Professional experience'
+    ];
+
+    /* =========================================
+       DOM References & State
+       ========================================= */
+    const $ = id => document.getElementById(id);
+    const filters = $('filters');
+    const grid = $('projectGrid');
+    const dialog = $('detail');
+
+    let category = 'All projects';
+    let visible = [];
+    let layout = 'grid';
+    let activeIndex = 0;
+    let lastProject = null;
+
+    function make(tag, className, value) {
+      const el = document.createElement(tag);
+      if (className) el.className = className;
+      if (value !== undefined) el.textContent = value;
+      return el;
+    }
+
+    /* =========================================
+       Filters & Rendering
+       ========================================= */
+    categories.forEach(c => {
+      const btn = make('button', 'filter', c);
+      btn.type = 'button';
+      btn.setAttribute('aria-pressed', String(c === category));
+      btn.addEventListener('click', () => {
+        category = c;
+        render();
+      });
+      filters.append(btn);
+    });
+
+    function render() {
+      const query = $('search').value.trim().toLowerCase();
+
+      visible = projects.filter(p => {
+        const matchesCategory = category === 'All projects' || p.category === category;
+        const searchableText = [p.name, p.category, p.description].join(' ').toLowerCase();
+        const matchesQuery = !query || searchableText.includes(query);
+        return matchesCategory && matchesQuery;
+      });
+
+      [...filters.children].forEach(btn => {
+        btn.setAttribute('aria-pressed', String(btn.textContent === category));
+      });
+
+      $('results').textContent = `${visible.length} ${visible.length === 1 ? 'project' : 'projects'}`;
+      $('activeCategory').textContent = category;
+
+      grid.className = `grid${layout === 'list' ? ' list' : ''}`;
+      grid.replaceChildren();
+
+      visible.forEach((p, i) => {
+        const card = make('button', 'project');
+        card.type = 'button';
+        card.dataset.id = p.id;
+        card.setAttribute('aria-label', `View ${p.name}`);
+
+        const frameClass = `frame ${p.fit === 'contain' ? 'contain ' : ''}${p.bg || ''}`;
+        const frame = make('span', frameClass);
+
+        const img = make('img');
+        img.src = imagePaths[p.id];
+        img.alt = p.alt;
+        img.loading = i < 2 ? 'eager' : 'lazy';
+        img.decoding = 'async';
+        if (p.position) img.style.objectPosition = p.position;
+        frame.append(img);
+
+        const caption = make('span', 'project-caption');
+        const name = make('span', 'project-name', p.name);
+        const type = make('span', 'project-type', p.category);
+        type.append(make('span', 'arrow', '↗'));
+        caption.append(name, type);
+
+        card.append(frame, caption);
+        card.addEventListener('click', () => openDetail(i, card));
+        grid.append(card);
+      });
+
+      $('empty').hidden = visible.length !== 0;
+    }
+
+    /* =========================================
+       View Controls
+       ========================================= */
+    function setView(view) {
+      layout = view;
+      $('gridView').setAttribute('aria-pressed', String(view === 'grid'));
+      $('listView').setAttribute('aria-pressed', String(view === 'list'));
+      render();
+    }
+
+    $('gridView').onclick = () => setView('grid');
+    $('listView').onclick = () => setView('list');
+    $('search').addEventListener('input', render);
+
+    $('reset').onclick = () => {
+      category = 'All projects';
+      $('search').value = '';
+      render();
+    };
+
+    $('colorMode').onclick = () => {
+      const mono = document.body.classList.toggle('mono');
+      $('colorMode').setAttribute('aria-pressed', String(mono));
+      $('colorMode').textContent = mono ? 'Colour' : 'B&W';
+    };
+
+    /* =========================================
+       Detail Modal
+       ========================================= */
+    function openDetail(index, card) {
+      activeIndex = index;
+      lastProject = card;
+      updateDetail();
+      dialog.showModal();
+      document.body.style.overflow = 'hidden';
+    }
+
+    function updateDetail() {
+      const p = visible[activeIndex];
+      if (!p) return;
+
+      $('detailImage').src = imagePaths[p.id];
+      $('detailImage').alt = p.alt;
+      $('detailCategory').textContent = p.category;
+      $('detailTitle').textContent = p.name;
+      $('detailDescription').textContent = p.description;
+      $('counter').textContent = `${activeIndex + 1} / ${visible.length}`;
+      $('previous').disabled = activeIndex === 0;
+      $('next').disabled = activeIndex === visible.length - 1;
+    }
+
+    function move(step) {
+      const nextIndex = activeIndex + step;
+      if (nextIndex >= 0 && nextIndex < visible.length) {
+        activeIndex = nextIndex;
+        updateDetail();
+      }
+    }
+
+    $('previous').onclick = () => move(-1);
+    $('next').onclick = () => move(1);
+    $('closeDetail').onclick = () => dialog.close();
+
+    dialog.addEventListener('close', () => {
+      document.body.style.overflow = '';
+      if (lastProject) lastProject.focus();
+    });
+
+    dialog.addEventListener('click', e => {
+      if (e.target === dialog) {
+        const rect = dialog.getBoundingClientRect();
+        const outside =
+          e.clientX < rect.left ||
+          e.clientX > rect.right ||
+          e.clientY < rect.top ||
+          e.clientY > rect.bottom;
+        if (outside) dialog.close();
+      }
+    });
+
+    dialog.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft') move(-1);
+      if (e.key === 'ArrowRight') move(1);
+    });
+
+    /* =========================================
+       Page Navigation
+       ========================================= */
+    function showPage(name) {
+      const isAbout = name === 'about';
+      $('projects').hidden = isAbout;
+      $('about').hidden = !isAbout;
+
+      for (const [id, isActive] of [['navProjects', !isAbout], ['navAbout', isAbout]]) {
+        if (isActive) {
+          $(id).setAttribute('aria-current', 'page');
+        } else {
+          $(id).removeAttribute('aria-current');
+        }
+      }
+
+      if (isAbout) $('aboutImage').src = imagePaths.stage;
+      window.scrollTo(0, 0);
+    }
+
+    $('navProjects').onclick = () => {
+      location.hash = 'projects';
+      showPage('projects');
+    };
+
+    $('navAbout').onclick = () => {
+      location.hash = 'about';
+      showPage('about');
+    };
+
+    $('brand').onclick = () => showPage('projects');
+
+    window.addEventListener('hashchange', () => {
+      if (location.hash === '#about') {
+        showPage('about');
+      } else if (location.hash === '#projects') {
+        showPage('projects');
+      }
+    });
+
+    /* =========================================
+       Init
+       ========================================= */
+    render();
+    showPage(location.hash === '#about' ? 'about' : 'projects');
+  </script>
+</body>
+</html>
