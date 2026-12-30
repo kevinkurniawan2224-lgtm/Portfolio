@@ -513,6 +513,7 @@
     }
 
     .detail-media {
+      position: relative;
       background: #202020;
       height: min(60vh, 650px);
       display: flex;
@@ -524,6 +525,37 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
+    }
+
+    .detail-media > button {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 36px;
+      height: 36px;
+      background: rgba(25, 26, 25, 0.72);
+      color: #f7f7f5;
+      text-align: center;
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    #prevPhoto {
+      left: 12px;
+    }
+
+    #nextPhoto {
+      right: 12px;
+    }
+
+    #photoCounter {
+      position: absolute;
+      bottom: 10px;
+      right: 12px;
+      padding: 2px 8px;
+      background: rgba(25, 26, 25, 0.78);
+      color: #f7f7f5;
+      font-size: 12px;
     }
 
     .detail-bottom {
@@ -828,7 +860,10 @@
     </div>
 
     <div class="detail-media">
+      <button type="button" id="prevPhoto" aria-label="Previous photo">‹</button>
       <img id="detailImage" alt="">
+      <button type="button" id="nextPhoto" aria-label="Next photo">›</button>
+      <span id="photoCounter"></span>
     </div>
 
     <div class="detail-bottom">
@@ -844,7 +879,7 @@
     /* =========================================
        Project Data
        Update titles, categories, and descriptions here.
-       Images are stored in images/ next to this HTML file.
+       Images are stored relative to this HTML file.
        ========================================= */
     const projects = [
       {
@@ -902,8 +937,8 @@
         id: 'croquis',
         name: 'Ornamental drawing',
         category: 'Drawing & sketches',
-        description: 'A hand-drawn jewellery study investigating wing-like forms, metal outlines and colored decorative inserts. Drawing is used to develop proportions and construction ideas.',
-        alt: 'Hand-painted sketch of a gold and green wing-shaped pendant',
+        description: "Hand-drawn sketches of rooms, ornaments and object proportions using pen, developed during my apprenticeship at Tisserant to respond to client requests.",
+        alt: "Hand-drawn sketches of rooms, spaces and integrated ornamental objects",
         fit: 'contain',
         bg: 'gray'
       },
@@ -937,18 +972,49 @@
     ];
 
     const imagePaths = {
-        rainhouseinterior: 'images/rainhouseinterior.png',
-        rainhouse: 'images/rainhouse.png',
-        funnel: 'images/funnel.png',
-        pjc: 'images/pjc.jpg',
-        bee: 'images/bee.jpg',
-        bijou: 'images/bijou.jpg',
-        croquis: 'images/croquis.jpg',
-        texturing: 'images/texturing.jpg',
-        substancepainter: 'images/substancepainter.png',
-        stage: 'images/stage.jpg'
-        };
+      rainhouseinterior: [
+        'images/rainhousesketches/1.png',
+        'images/rainhousesketches/2.png',
+        'images/rainhousesketches/3.png',
+        'images/rainhousesketches/4.png',
+        'images/rainhousesketches/5.png'
+      ],
+      rainhouse: ['images/rainhouse.png'],
+      funnel: ['images/funnel.png'],
+      pjc: ['images/PJC/1.jpg',
+            'images/PJC/2.jpg',
+            'images/PJC/3.jpg',
+            'images/PJC/4.jpg',
+            'images/PJC/5.jpg',
+            'images/PJC/6.jpg',
+            'images/PJC/7.png',
+            'images/PJC/8.png',
+            'images/PJC/9.png',
+            'images/PJC/10.png',
+            'images/PJC/11.png',
+            'images/PJC/12.jpg',
 
+      ],
+      bee: ['images/bee.jpg'],
+      bijou: ['images/bijou.jpg'],
+      croquis: ['images/sketches/sketchartdeco1.png',
+                'images/sketches/2.png',
+                'images/sketches/3.png',
+                'images/sketches/4.png',
+                'images/sketches/5.png',
+                'images/sketches/6.png',
+                'images/sketches/7.png',
+                'images/sketches/8.png',
+                'images/sketches/9.png',
+                'images/sketches/10.png',
+                'images/sketches/11.png',
+                'images/sketches/12.png',
+                'images/sketches/13.png',
+      ],
+      texturing: ['images/texturing.jpg'],
+      substancepainter: ['images/substancepainter.png'],
+      stage: ['images/stage.jpg']
+    };
 
     const categories = [
       'All projects',
@@ -973,6 +1039,7 @@
     let visible = [];
     let layout = 'grid';
     let activeIndex = 0;
+    let photoIndex = 0;
     let lastProject = null;
 
     function make(tag, className, value) {
@@ -980,6 +1047,12 @@
       if (className) el.className = className;
       if (value !== undefined) el.textContent = value;
       return el;
+    }
+
+    function getPhotos(projectId) {
+      const entry = imagePaths[projectId];
+      if (!entry) return [];
+      return Array.isArray(entry) ? entry : [entry];
     }
 
     /* =========================================
@@ -1025,8 +1098,9 @@
         const frameClass = `frame ${p.fit === 'contain' ? 'contain ' : ''}${p.bg || ''}`;
         const frame = make('span', frameClass);
 
+        const photos = getPhotos(p.id);
         const img = make('img');
-        img.src = imagePaths[p.id];
+        img.src = photos[0] || '';
         img.alt = p.alt;
         img.loading = i < 2 ? 'eager' : 'lazy';
         img.decoding = 'async';
@@ -1078,6 +1152,7 @@
        ========================================= */
     function openDetail(index, card) {
       activeIndex = index;
+      photoIndex = 0;
       lastProject = card;
       updateDetail();
       dialog.showModal();
@@ -1088,26 +1163,53 @@
       const p = visible[activeIndex];
       if (!p) return;
 
-      $('detailImage').src = imagePaths[p.id];
-      $('detailImage').alt = p.alt;
+      const photos = getPhotos(p.id);
+      photoIndex = Math.min(Math.max(photoIndex, 0), Math.max(photos.length - 1, 0));
+
+      $('detailImage').src = photos[photoIndex] || '';
+      $('detailImage').alt = photos.length > 1
+        ? `${p.alt} (${photoIndex + 1} of ${photos.length})`
+        : p.alt;
       $('detailCategory').textContent = p.category;
       $('detailTitle').textContent = p.name;
       $('detailDescription').textContent = p.description;
       $('counter').textContent = `${activeIndex + 1} / ${visible.length}`;
       $('previous').disabled = activeIndex === 0;
       $('next').disabled = activeIndex === visible.length - 1;
+
+      const hasMultiple = photos.length > 1;
+      $('prevPhoto').hidden = !hasMultiple;
+      $('nextPhoto').hidden = !hasMultiple;
+      $('photoCounter').hidden = !hasMultiple;
+      $('prevPhoto').disabled = photoIndex === 0;
+      $('nextPhoto').disabled = photoIndex === photos.length - 1;
+      $('photoCounter').textContent = `${photoIndex + 1} / ${photos.length}`;
     }
 
     function move(step) {
       const nextIndex = activeIndex + step;
       if (nextIndex >= 0 && nextIndex < visible.length) {
         activeIndex = nextIndex;
+        photoIndex = 0;
+        updateDetail();
+      }
+    }
+
+    function movePhoto(step) {
+      const p = visible[activeIndex];
+      if (!p) return;
+      const photos = getPhotos(p.id);
+      const next = photoIndex + step;
+      if (next >= 0 && next < photos.length) {
+        photoIndex = next;
         updateDetail();
       }
     }
 
     $('previous').onclick = () => move(-1);
     $('next').onclick = () => move(1);
+    $('prevPhoto').onclick = () => movePhoto(-1);
+    $('nextPhoto').onclick = () => movePhoto(1);
     $('closeDetail').onclick = () => dialog.close();
 
     dialog.addEventListener('close', () => {
@@ -1128,8 +1230,8 @@
     });
 
     dialog.addEventListener('keydown', e => {
-      if (e.key === 'ArrowLeft') move(-1);
-      if (e.key === 'ArrowRight') move(1);
+      if (e.key === 'ArrowLeft') movePhoto(-1);
+      if (e.key === 'ArrowRight') movePhoto(1);
     });
 
     /* =========================================
@@ -1148,7 +1250,7 @@
         }
       }
 
-      if (isAbout) $('aboutImage').src = imagePaths.stage;
+      if (isAbout) $('aboutImage').src = getPhotos('stage')[0] || '';
       window.scrollTo(0, 0);
     }
 
