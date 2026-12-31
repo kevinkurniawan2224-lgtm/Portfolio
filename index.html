@@ -461,6 +461,112 @@
     }
 
     /* =========================================
+       PDF Portfolio Block & Preview Modal
+       ========================================= */
+    .pdf-showcase {
+      margin-top: 64px;
+      border-top: 1px solid var(--ink);
+      padding-top: 28px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      gap: 24px 40px;
+    }
+
+    .pdf-showcase h2 {
+      font-size: clamp(28px, 4vw, 52px);
+      font-weight: 400;
+      line-height: 1.02;
+      letter-spacing: -0.045em;
+      margin: 0 0 8px;
+    }
+
+    .pdf-showcase p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 520px;
+      font-size: 13px;
+    }
+
+    .pdf-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .pdf-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 24px;
+      font-size: 14px;
+      font-weight: 500;
+      border: 1px solid var(--ink);
+      transition: background-color 0.2s ease, color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .pdf-btn-primary {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .pdf-btn-primary:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .pdf-btn-secondary {
+      background: transparent;
+      color: var(--ink);
+    }
+
+    .pdf-btn-secondary:hover {
+      background: rgba(25, 26, 25, 0.06);
+    }
+
+    dialog.pdf-dialog {
+      width: min(1200px, calc(100% - 32px));
+      height: min(88dvh, 920px);
+      max-height: calc(100dvh - 32px);
+      display: flex;
+      flex-direction: column;
+    }
+
+    dialog.pdf-dialog:not([open]) {
+      display: none;
+    }
+
+    .pdf-frame-wrap {
+      flex: 1;
+      min-height: 0;
+      background: #202020;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pdf-frame-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      flex: 1;
+    }
+
+    .pdf-fallback {
+      padding: 20px;
+      background: var(--paper);
+      color: var(--ink);
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+
+    /* =========================================
        Footer
        ========================================= */
     .footer {
@@ -504,11 +610,13 @@
       gap: 16px;
     }
 
-    .detail-top button {
+    .detail-top button,
+    .detail-top a {
       font-size: 13px;
     }
 
-    .detail-top button:hover {
+    .detail-top button:hover,
+    .detail-top a:hover {
       text-decoration: underline;
     }
 
@@ -649,6 +757,15 @@
 
       .about img {
         aspect-ratio: 1.5;
+      }
+
+      .pdf-showcase {
+        grid-template-columns: 1fr;
+        align-items: start;
+      }
+
+      .pdf-btn {
+        width: 100%;
       }
     }
 
@@ -839,6 +956,30 @@
           <figcaption>Workshop experience · Material and making</figcaption>
         </figure>
       </section>
+
+      <!-- Full Portfolio PDF Section -->
+      <section class="pdf-showcase" aria-labelledby="pdfHeading">
+        <div>
+          <p class="eyebrow">Portfolio Dossier</p>
+          <h2 id="pdfHeading">Download or preview full PDF</h2>
+          <p>
+            Complete compilation of product, lighting, spatial studies, and making process notes.
+          </p>
+        </div>
+
+        <div class="pdf-actions">
+          <button type="button" id="previewPdf" class="pdf-btn pdf-btn-secondary">
+            Preview PDF ↗
+          </button>
+          <a
+            href="files/kevin_KURNIAWAN%20portfolio_compressed%20(1).pdf"
+            download="kevin_KURNIAWAN portfolio_compressed (1).pdf"
+            class="pdf-btn pdf-btn-primary"
+          >
+            Download PDF ↓
+          </a>
+        </div>
+      </section>
     </main>
 
     <!-- Footer -->
@@ -872,6 +1013,42 @@
         <h2 id="detailTitle"></h2>
       </div>
       <p id="detailDescription"></p>
+    </div>
+  </dialog>
+
+  <!-- PDF Preview Modal -->
+  <dialog id="pdfModal" class="pdf-dialog" aria-labelledby="pdfModalTitle">
+    <div class="detail-top">
+      <button type="button" id="closePdfModal" autofocus>← Back to portfolio</button>
+      <span id="pdfModalTitle">Portfolio PDF Preview</span>
+      <a
+        href="files/kevin_KURNIAWAN%20portfolio_compressed%20(1).pdf"
+        download="kevin_KURNIAWAN portfolio_compressed (1).pdf"
+      >
+        Download ↓
+      </a>
+    </div>
+
+    <div class="pdf-frame-wrap">
+      <iframe id="pdfFrame" title="Portfolio PDF document"></iframe>
+      <div class="pdf-fallback">
+        <span>If the PDF does not display in your browser, you can open or download it directly.</span>
+        <div class="modal-nav">
+          <a
+            href="files/kevin_KURNIAWAN%20portfolio_compressed%20(1).pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Open in new tab ↗
+          </a>
+          <a
+            href="files/kevin_KURNIAWAN%20portfolio_compressed%20(1).pdf"
+            download="kevin_KURNIAWAN portfolio_compressed (1).pdf"
+          >
+            Download PDF ↓
+          </a>
+        </div>
+      </div>
     </div>
   </dialog>
 
@@ -981,35 +1158,36 @@
       ],
       rainhouse: ['images/rainhouse.png'],
       funnel: ['images/funnel.png'],
-      pjc: ['images/PJC/1.jpg',
-            'images/PJC/2.jpg',
-            'images/PJC/3.jpg',
-            'images/PJC/4.jpg',
-            'images/PJC/5.jpg',
-            'images/PJC/6.jpg',
-            'images/PJC/7.png',
-            'images/PJC/8.png',
-            'images/PJC/9.png',
-            'images/PJC/10.png',
-            'images/PJC/11.png',
-            'images/PJC/12.jpg',
-
+      pjc: [
+        'images/PJC/1.jpg',
+        'images/PJC/2.jpg',
+        'images/PJC/3.jpg',
+        'images/PJC/4.jpg',
+        'images/PJC/5.jpg',
+        'images/PJC/6.jpg',
+        'images/PJC/7.png',
+        'images/PJC/8.png',
+        'images/PJC/9.png',
+        'images/PJC/10.png',
+        'images/PJC/11.png',
+        'images/PJC/12.jpg'
       ],
       bee: ['images/bee.jpg'],
       bijou: ['images/bijou.jpg'],
-      croquis: ['images/sketches/sketchartdeco1.png',
-                'images/sketches/2.png',
-                'images/sketches/3.png',
-                'images/sketches/4.png',
-                'images/sketches/5.png',
-                'images/sketches/6.png',
-                'images/sketches/7.png',
-                'images/sketches/8.png',
-                'images/sketches/9.png',
-                'images/sketches/10.png',
-                'images/sketches/11.png',
-                'images/sketches/12.png',
-                'images/sketches/13.png',
+      croquis: [
+        'images/sketches/sketchartdeco1.png',
+        'images/sketches/2.png',
+        'images/sketches/3.png',
+        'images/sketches/4.png',
+        'images/sketches/5.png',
+        'images/sketches/6.png',
+        'images/sketches/7.png',
+        'images/sketches/8.png',
+        'images/sketches/9.png',
+        'images/sketches/10.png',
+        'images/sketches/11.png',
+        'images/sketches/12.png',
+        'images/sketches/13.png'
       ],
       texturing: ['images/texturing.jpg'],
       substancepainter: ['images/substancepainter.png'],
@@ -1232,6 +1410,44 @@
     dialog.addEventListener('keydown', e => {
       if (e.key === 'ArrowLeft') movePhoto(-1);
       if (e.key === 'ArrowRight') movePhoto(1);
+    });
+
+    /* =========================================
+       PDF Preview Modal
+       ========================================= */
+    const PDF_PATH = 'files/kevin_KURNIAWAN portfolio_compressed (1).pdf';
+    const PDF_URL = encodeURI(PDF_PATH);
+    const pdfModal = $('pdfModal');
+    const pdfFrame = $('pdfFrame');
+    let lastPdfTrigger = null;
+
+    $('previewPdf').addEventListener('click', () => {
+      lastPdfTrigger = $('previewPdf');
+      pdfFrame.src = PDF_URL;
+      pdfModal.showModal();
+      document.body.style.overflow = 'hidden';
+    });
+
+    $('closePdfModal').addEventListener('click', () => {
+      pdfModal.close();
+    });
+
+    pdfModal.addEventListener('close', () => {
+      document.body.style.overflow = '';
+      pdfFrame.src = '';
+      if (lastPdfTrigger) lastPdfTrigger.focus();
+    });
+
+    pdfModal.addEventListener('click', e => {
+      if (e.target === pdfModal) {
+        const rect = pdfModal.getBoundingClientRect();
+        const outside =
+          e.clientX < rect.left ||
+          e.clientX > rect.right ||
+          e.clientY < rect.top ||
+          e.clientY > rect.bottom;
+        if (outside) pdfModal.close();
+      }
     });
 
     /* =========================================
